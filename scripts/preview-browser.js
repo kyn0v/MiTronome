@@ -103,11 +103,7 @@
     if (/[<>]/.test(tail) || stack.length) fail('Unbalanced or unsupported template construct')
     html += tail
     const css = source.style.replace(/\/\*[\s\S]*?\*\//g, '')
-    // Only the documented wide rectangular watch query is modeled. Unknown
-    // queries still fail rather than producing a misleading preview.
     const mediaAt = css.indexOf('@media')
-    const wide = mediaAt < 0 ? null : css.slice(mediaAt).match(/^@media \(min-width: 200\) and \(shape: rect\) \{([\s\S]*)\}\s*$/)
-    if (mediaAt >= 0 && !wide) fail('Unsupported CSS media query')
     let normalizedCss = ''
     function rules(chunk, prefix = '') {
       let end = 0
@@ -119,7 +115,16 @@
       if (chunk.slice(end).trim()) fail('Unsupported CSS rule')
     }
     rules(mediaAt < 0 ? css : css.slice(0, mediaAt))
-    if (wide) rules(wide[1], ':host([data-wide="true"]) ')
+    if (mediaAt >= 0) {
+      let remaining = css.slice(mediaAt).trim()
+      while (remaining) {
+        const query = remaining.match(/^@media (\(min-width: 200\) and \(shape: rect\)|\(shape: pill-shaped\)|\(shape: circle\)) \{((?:[^{}]|\{[^{}]*\})*)\}/)
+        if (!query) fail('Unsupported CSS media query')
+        const attribute = query[1] === '(shape: circle)' ? 'circle' : query[1] === '(shape: pill-shaped)' ? 'pill' : 'wide'
+        rules(query[2], `:host([data-${attribute}="true"]) `)
+        remaining = remaining.slice(query[0].length).trim()
+      }
+    }
     return { html, css: normalizedCss, functions }
   }
 
@@ -191,6 +196,8 @@ vela-picker { display: flex; flex-direction: column; height: 144px; overflow: hi
     }
     for (const node of inert.content.childNodes) expand(node, snapshot.bindings, fragment)
     device.dataset.wide = payload.viewport.wide ? 'true' : 'false'
+    device.dataset.pill = payload.viewport.pill ? 'true' : 'false'
+    device.dataset.circle = payload.viewport.circle ? 'true' : 'false'
     const shadow = device.shadowRoot || device.attachShadow({ mode: 'open' })
     shadow.replaceChildren()
     const style = document.createElement('style')
@@ -283,10 +290,9 @@ vela-picker { display: flex; flex-direction: column; height: 144px; overflow: hi
       document.getElementById('case-caption').textContent = `${id} · ${payload.case?.route || ''} · ${payload.case?.locale || ''}`
       const area = document.getElementById('device')
       area.style.height = `${payload.viewport.height}px`
+      area.style.borderRadius = payload.viewport.pill || payload.viewport.circle ? '168px' : '0'
       document.getElementById('capture').hidden = false
-      document.getElementById('geometry-caption').textContent = payload.viewport.wide
-        ? 'REDMI Watch 6 · 432×514 physical / ~336×400 logical · Static picker assumed 144px'
-        : 'Band 9 Pro · 336×480 · Static picker assumed 144px'
+      document.getElementById('geometry-caption').textContent = `${payload.display.profileId} · ${payload.display.width}×${payload.display.height} physical / ${payload.viewport.width}×${payload.viewport.height} logical · ${payload.display.shape} approximation · Static picker assumed 144px`
       const rendered = await mount(area, payload)
       if (pageFailed) return host.__previewResult
       host.__previewResult = rendered

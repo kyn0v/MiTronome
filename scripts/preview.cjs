@@ -3,8 +3,9 @@ const path = require('node:path')
 const http = require('node:http')
 const crypto = require('node:crypto')
 const { prepareSource } = require('./preview-browser.js')
+const { profiles } = require('./device-profiles.cjs')
 
-/** @typedef {{id: string, locale: string, route: string, watch6?: boolean, options?: object, exercise?: Function, expected: object}} Case */
+/** @typedef {{id: string, locale: string, route: string, watch6?: boolean, pill?: boolean, profile?: string, options?: object, exercise?: Function, expected: object}} Case */
 /** @typedef {{caseId: string, bindings: object, pickerDigits: string[]}} Snapshot */
 /** @typedef {{filename: string, template: string, style: string, assets: string[], hashes: Object<string, string>}} SourceBundle */
 /** @typedef {{status: 'pending'|'ready'|'failed', caseId: string, diagnostics: string[], assumptions: string[], sourceHashes: Object<string, string>, rendered?: object}} Result */
@@ -12,16 +13,17 @@ const { prepareSource } = require('./preview-browser.js')
 const ROOT = path.join(__dirname, '..')
 const ASSUMPTIONS = [
   'Browser simulation / 非真机截图. Not Vela or hardware compatibility evidence.',
-  '336×480 Band 9 Pro or ~336×400 Watch 6 logical application area. Browser fonts, flex layout and corners approximate Vela.',
+  'Six screen profiles derived from physical aspect ratios at designWidth 336. Browser fonts, flex layout and circle/capsule corners approximate Vela.',
   'Native picker is static, with assumed height 144px. Width, fonts and colors come from source.',
   'Controls are inert. Cases run real page handlers and a fake clock before rendering.',
-  'Band 9 Pro is user-accepted. Band 10 Pro and REDMI Watch 6 are layout preparation only; hardware is unverified.'
+  'Only Band 9 Pro is user-accepted. All other listed models are layout candidates; runtime, installation, touch targets and motor timing require hardware acceptance.'
 ]
 
 /** @type {Case[]} */
 const cases = ['en', 'zh'].flatMap(locale => ['index', 'tempo', 'rhythm', 'appearance'].flatMap(page => [
   { id: `${page}-${locale}`, locale, route: `pages/${page}`, expected: { ready: true } },
-  { id: `watch6-${page}-${locale}`, locale, route: `pages/${page}`, watch6: true, expected: { ready: true } }
+  { id: `watch6-${page}-${locale}`, locale, route: `pages/${page}`, watch6: true, expected: { ready: true } },
+  { id: `band11-${page}-${locale}`, locale, route: `pages/${page}`, pill: true, expected: { ready: true } }
 ]))
 function edge(id, locale, page, options, exercise, expected, watch6 = false) {
   cases.push({ id, locale, route: `pages/${page}`, options, exercise, expected, watch6 })
@@ -71,6 +73,18 @@ edge('watch6-dark-en', 'en', 'index', {}, (page, h) => {
 }, { running: true, dark: true }, true)
 
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
+for (const scenario of [...cases].filter(item => /^(welcome-|rhythm-six-|dark-|clamp-)/.test(item.id))) {
+  cases.push({ ...scenario, id: `band11-${scenario.id}`, pill: true })
+}
+
+const baseCases = cases.filter(item => !item.watch6 && !item.pill)
+for (const profile of ['band9', 'band11', 'watch6', 'round466', 'round480']) {
+  for (const scenario of baseCases) {
+    const id = `${profile}-${scenario.id}`
+    if (!cases.some(item => item.id === id)) cases.push({ ...scenario, id, profile })
+  }
+}
+
 function sourceFiles(root) {
   function walk(dir) {
     return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(entry => {
@@ -78,7 +92,7 @@ function sourceFiles(root) {
       return entry.isDirectory() ? walk(name) : [name]
     })
   }
-  return [...walk('src'), 'tests/helpers.cjs', 'scripts/preview.cjs', 'scripts/preview-browser.js'].sort()
+  return [...walk('src'), 'tests/helpers.cjs', 'scripts/preview.cjs', 'scripts/preview-browser.js', 'scripts/device-profiles.cjs'].sort()
 }
 function loadSources(root) {
   return new Map(sourceFiles(root).map(name => [name, fs.readFileSync(path.join(root, name))]))
@@ -127,9 +141,13 @@ function buildCase(id, { root = ROOT } = {}) {
       caseId: id, bindings,
       pickerDigits: scenario.route === 'pages/tempo' ? String(page.bpm).padStart(3, '0').split('') : []
     }
+    const profileId = scenario.profile || (scenario.pill ? 'band11' : scenario.watch6 ? 'watch6' : 'bandpro')
+    const profile = profiles[profileId]
+    const viewport = { width: 336, height: Math.round(336 * profile.height / profile.width), wide: profile.shape === 'rect' && profile.width >= 400,
+      ...(profile.shape === 'pill-shaped' ? { pill: true } : {}), ...(profile.shape === 'circle' ? { circle: true } : {}) }
     return {
       case: { id, locale: scenario.locale, route: scenario.route, expected: scenario.expected },
-      snapshot, source, viewport: { width: manifest.config.designWidth, height: scenario.watch6 ? 400 : 480, wide: !!scenario.watch6 },
+      snapshot, source, viewport, display: { profileId, ...profile },
       result: { status: 'pending', caseId: id, diagnostics: [], assumptions: ASSUMPTIONS, sourceHashes: hashes }
     }
   } finally {

@@ -106,4 +106,18 @@ export default {
   .row { height: 112px; }
   .theme { width: 112px; height: 112px; }
 }
+@media (shape: pill-shaped) {
+  .content { padding: 100px 16px; }
+  .title { height: 40px; font-size: 30px; }
+  .status { height: 48px; font-size: 22px; }
+  .hint { height: 48px; font-size: 22px; }
+}
+@media (shape: circle) {
+  .content { padding: 32px 36px; }
+  .title { width: 180px; height: 26px; font-size: 20px; }
+  .row { width: 240px; height: 76px; }
+  .theme { width: 96px; height: 76px; border-radius: 18px; font-size: 16px; }
+  .status { width: 180px; height: 24px; font-size: 13px; }
+  .hint { width: 160px; height: 24px; font-size: 13px; }
+}
 </style>

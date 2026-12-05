@@ -2,6 +2,7 @@ node_modules/
 build/
 dist/
 artifacts/
+.playwright-mcp/
 sign/
 .DS_Store
 *.log

@@ -14,7 +14,7 @@ const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'band-preview-'))
   fs.cpSync(path.join(ROOT, 'src'), path.join(root, 'src'), { recursive: true })
-  for (const name of ['tests/helpers.cjs', 'scripts/preview.cjs', 'scripts/preview-browser.js']) {
+  for (const name of ['tests/helpers.cjs', 'scripts/preview.cjs', 'scripts/preview-browser.js', 'scripts/device-profiles.cjs']) {
     fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true })
     fs.copyFileSync(path.join(ROOT, name), path.join(root, name))
   }
@@ -49,7 +49,7 @@ test('bounded catalog covers every manifest route in both languages and executes
   const response = await request('/catalog.json')
   assert.equal(response.status, 200)
   const catalog = JSON.parse(response.bytes)
-  assert.ok(catalog.length >= 30 && catalog.length <= 40, 'band and Watch 6 baselines plus bounded edge layouts')
+  assert.ok(catalog.length >= 130 && catalog.length <= 160, 'six screen profiles with baseline and edge layouts')
   assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length)
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/manifest.json')))
   for (const route of Object.keys(manifest.router.pages)) {
@@ -63,6 +63,9 @@ test('bounded catalog covers every manifest route in both languages and executes
       assert.deepEqual(payload.viewport, { width: 336, height: 480, wide: false })
       const watch = JSON.parse((await request(`/case/watch6-${baseline.id}.json`)).bytes)
       assert.deepEqual(watch.viewport, { width: 336, height: 400, wide: true })
+      const band = JSON.parse((await request(`/case/band11-${baseline.id}.json`)).bytes)
+      assert.deepEqual(band.viewport, { width: 336, height: 824, wide: false, pill: true })
+      assert.match(prepareSource(band.source).css, /:host\(\[data-pill="true"\]\)/)
     }
   }
   for (const item of catalog) {
@@ -78,6 +81,20 @@ test('bounded catalog covers every manifest route in both languages and executes
   const watchCss = prepareSource(buildCase('watch6-index-en').source).css
   assert.match(watchCss, /:host\(\[data-wide="true"\]\) \.primary \{ width: 150px/)
   assert.match(watchCss, /\.primary \{ width: 192px/)
+})
+
+test('capsule cases keep runtime behavior and model separate arc-safe styles', () => {
+  const band = buildCase('band11-index-en')
+  const normal = buildCase('index-en')
+  assert.deepEqual(band.snapshot.bindings, normal.snapshot.bindings)
+  const css = prepareSource(band.source).css
+  assert.match(css, /:host\(\[data-pill="true"\]\) \.practice \{ padding: 100px 16px/)
+  assert.match(css, /:host\(\[data-wide="true"\]\) \.primary \{ width: 150px/)
+  for (const id of ['band11-welcome-en', 'band11-welcome-zh', 'band11-rhythm-six-en', 'band11-rhythm-six-zh', 'band11-dark-zh', 'band11-clamp-low-zh', 'band11-clamp-high-en']) {
+    assert.equal(buildCase(id).viewport.pill, true)
+  }
+  assert.equal(buildCase('band11-clamp-low-zh').snapshot.pickerDigits.join(''), '050')
+  assert.equal(buildCase('band11-clamp-high-en').snapshot.pickerDigits.join(''), '250')
 })
 
 test('real source and handler state determine digit snapshots, not stale native initialization', () => {

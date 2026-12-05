@@ -2,8 +2,8 @@
   "package": "org.bandmetronome.app",
   "name": "手环节拍器",
   "icon": "/common/icon.png",
-  "versionName": "0.6.0",
-  "versionCode": 23,
+  "versionName": "0.6.1",
+  "versionCode": 24,
   "minAPILevel": 1,
   "deviceTypeList": ["watch"],
   "features": [
