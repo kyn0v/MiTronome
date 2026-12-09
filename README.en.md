@@ -42,7 +42,7 @@ A brief click guard prevents entry/wake taps from activating newly shown control
 
 ## Installation and limitations
 
-Current source version is **0.6.2** (versionCode **25**), adding multi-device layout preparation while retaining foreground beat logic. The earlier 0.5.11 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) was merged; publishing this version still requires CreatorConsole submission and review. A signed test package does not update the store or establish hardware acceptance for other models.
+Current source version is **0.6.0** (versionCode **25**), adding multi-device layout preparation while retaining foreground beat logic. The earlier 0.5.11 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) was merged; publishing this version still requires CreatorConsole submission and review. A signed test package does not update the store or establish hardware acceptance for other models.
 
 Develop on `source`; CreatorConsole manages packages and store images on [`main`](https://github.com/kyn0v/MiTronome/tree/main).
 
@@ -66,7 +66,7 @@ npm test
 npm run build
 ```
 
-Output: `dist/org.bandmetronome.app.debug.0.6.2.rpk`.
+Output: `dist/org.bandmetronome.app.debug.0.6.0.rpk`.
 
 For local layout previews without an emulator, run `npm run preview` and open the printed `127.0.0.1` URL. This command uses only Node.js built-ins. It needs no dependency installation or RPK build. Frames use actual page templates, styles, images, and real page state from the test harness at 336 × 480 for Band 9 Pro and approximately 336 × 400 logical pixels for Watch 6 (approximately 432 × 514 physical pixels). Controls are inert. Select states through the case links outside the application. Keep the visible `Browser simulation / 非真机截图` caption in screenshots. The static native-picker approximation assumes a 144px height, not a hardware measurement. See [local browser preview](docs/development.md#local-browser-preview) for cases, capture checks, and limits.
 

@@ -61,9 +61,9 @@ Hardware acceptance per model must cover installation/upgrade, startup/exit, bil
 
 ## 本轮复验 / Revalidation
 
-0.6.2 / versionCode 25 在源码中递增并重新正式构建，不修改旧 RPK。仅对 14 个可构建候选分发经过核验的同一份多布局签名测试包。3 个待平台验证文件夹只含说明，不放置未经验证的代用 RPK。旧交付目录保留，避免覆盖。
+本轮保留显示版本 0.6.0 / versionCode 25，在源码中设置后重新正式构建，不修改旧 RPK；不因重复构建或纯布局适配自动递增显示版本。仅对 14 个可构建候选分发经过核验的同一份多布局签名测试包。3 个待平台验证文件夹只含说明，不放置未经验证的代用 RPK。旧交付目录保留，避免覆盖。
 
-Version 0.6.2 / code 25 is incremented in source and rebuilt with the original signing identity, without editing old RPKs. The 14 buildable candidates receive byte-identical verified multi-layout signed test packages; the three deferred folders contain notes only. Preserve previous deliveries.
+Keep display version 0.6.0 / code 25 for this round, set it in source, and rebuild with the original signing identity without editing old RPKs. Do not automatically increment the display version for rebuilds or layout-only adaptations. The 14 buildable candidates receive byte-identical verified multi-layout signed test packages; the three deferred folders contain notes only. Preserve previous deliveries.
 
 ## 资料 / Sources
 
