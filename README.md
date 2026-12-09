@@ -43,7 +43,7 @@
 
 ## 安装与限制
 
-当前源码版本为 **0.6.0**（versionCode **25**），加入多设备布局准备，保留前台节拍逻辑。此前 0.5.11 的 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) 已合并；本版本的商店更新仍需通过 CreatorConsole 提交和审核，生成正式签名测试包不代表已经上架或完成其它机型真机验收。
+当前源码版本为 **0.6.0**（versionCode **26**），加入多设备布局准备，保留前台节拍逻辑。此前 0.5.11 的 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) 已合并；本版本的商店更新仍需通过 CreatorConsole 提交和审核，生成正式签名测试包不代表已经上架或完成其它机型真机验收。
 
 本仓库的 `source` 分支保存源码，[`main`](https://github.com/kyn0v/MiTronome/tree/main) 分支由 CreatorConsole 管理安装包和商店图片。
 

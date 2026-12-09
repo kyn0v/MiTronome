@@ -6,7 +6,7 @@ After successfully building and verifying a new application package, provide the
 
 Follow the review requirements from AstroBox-Repo PR #1925:
 - Deliver production packages built directly with `aiot release` using the existing project signing identity, never debug-signed packages.
-- Set versionName and versionCode in source before building and keep package metadata consistent. For this device-adaptation round, retain versionName `0.6.0`; do not bump it automatically for layout-only work or repeated builds. Do not roll back versionCode; increment it when a new store/update submission requires a greater code. Never use ABCC's versionCode modifier or otherwise modify the built RPK; rebuild and re-sign instead.
+- Set versionName and versionCode in source before building and keep package metadata consistent. For this device-adaptation round, retain versionName `0.6.0`; do not bump it automatically for layout-only work or repeated builds. Do not roll back versionCode; increment it when a new store/update submission requires a greater code. CreatorConsole also rejects replacing a package when versionName changes but versionCode stays the same, even before publication; change both in source and rebuild when replacing such an imported package. Never use ABCC's versionCode modifier or otherwise modify the built RPK; rebuild and re-sign instead.
 - Verify the artifact hash and signing certificate identity before delivery, and deliver the exact verified build output.
 - This free application has one complete package, not a separate trial package.
 - Keep the store resource name consistent with the packaged application name, currently `手环节拍器`.
