@@ -7,10 +7,16 @@ test('device candidates are unique and XRing variants cannot silently reuse BES 
   const ids = Object.values(profiles).flatMap(profile => profile.devices)
   assert.equal(new Set(ids).size, ids.length)
   assert.equal(ids.length, 14)
-  for (const id of ['xmws4xring', 'xmrw5xring']) {
+  for (const id of ['xmws4xring', 'xmrw5xring', 'vivowgt2']) {
     assert.ok(deferred[id])
     assert.ok(!ids.includes(id))
   }
+})
+
+test('requested scope exactly matches the 17 screenshot device IDs, including deferred platforms', () => {
+  const actual = [...Object.values(profiles).flatMap(profile => profile.devices), ...Object.keys(deferred)].sort()
+  const expected = ['xmrw5', 'xmrw5xring', 'xmrw6', 'vivowgt2', 'xmb10', 'xmb10nfc', 'xmb10p', 'xmb11', 'xmb11nfc', 'xmb9', 'xmb9p', 'xmws3', 'xmws4xring', 'xmws441', 'xmws4', 'xmws541', 'xmws5'].sort()
+  assert.deepEqual(actual, expected)
 })
 
 test('all six screen profiles preserve real edge behavior and shape geometry', () => {

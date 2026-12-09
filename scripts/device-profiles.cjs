@@ -9,6 +9,7 @@ const profiles = {
 }
 const deferred = {
   xmws4xring: 'XRing build/runtime acceptance required; do not infer support from screen shape.',
-  xmrw5xring: 'XRing build/runtime acceptance required; do not reuse BES package without evidence.'
+  xmrw5xring: 'XRing build/runtime acceptance required; do not reuse BES package without evidence.',
+  vivowgt2: 'BlueOS port and separate build required: vibrator/brightness APIs differ from Vela. Do not deliver the Xiaomi RPK as a verified vivo package.'
 }
 module.exports = { profiles, deferred }

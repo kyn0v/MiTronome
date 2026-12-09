@@ -6,6 +6,10 @@
 
 **Only Xiaomi Smart Band 9 Pro has owner acceptance for this app. Every other device below is a layout candidate, not verified support or a published release.** Matching screens, series names or AstroBox entries do not prove package compatibility. Region, firmware, chipset, Vela APIs, native controls and installation policies can differ.
 
+范围严格限定为用户截图中的 17 个 AstroBox 设备 ID（包括标为已使用的机型）。14 个已有布局候选与 3 个待平台验证项分别列出；不扩展其它机型。
+
+Scope is exactly the 17 AstroBox device IDs in the owner's screenshots, including entries marked already used. Keep the 14 layout candidates separate from three deferred platforms; do not add other models.
+
 ## 候选清单 / Candidates
 
 | 预览组 / Preview profile | 物理屏幕 / Physical screen | AstroBox ID | 设备 / Models |
@@ -22,6 +26,10 @@ NFC、eSIM 和国际版只在登记表确实映射至该 ID 时归组，不据�
 
 NFC, eSIM and international variants are grouped only where the registry explicitly maps them to that ID. A 41mm watch needs separate physical readability and touch-target acceptance even when its resolution matches a larger model.
 
+vivo WATCH GT 2（`vivowgt2`）也在本轮要求中，但暂不交付小米包。其官方屏幕为 432 × 514，BlueOS 振动、亮度模块分别为 `@blueos.hardware.vibrator.vibrator` 与 `@blueos.hardware.display.brightness`，不同于本项目的 Vela 模块；需要移植并独立构建/验收。公开跨品牌资源也为 vivo 指向单独的 production RPK，这不是本应用兼容性证明。
+
+vivo WATCH GT 2 (`vivowgt2`) is in scope but does not receive the Xiaomi package. Its official display is 432 × 514; BlueOS documents `@blueos.hardware.vibrator.vibrator` and `@blueos.hardware.display.brightness`, unlike this app's Vela modules. A separate port/build and acceptance are required. Public cross-vendor resources also map vivo to a separate production RPK; this is not evidence of compatibility for this app.
+
 ## 实现与限制 / Implementation and limits
 
 - `scripts/device-profiles.cjs` 是本地候选与屏幕配置；不改 CreatorConsole 的 `main`，不自动增加商店支持标签。It is a local layout registry, not store metadata. No automatic changes to CreatorConsole's `main` branch or supported-device labels.
@@ -29,7 +37,7 @@ NFC, eSIM and international variants are grouped only where the registry explici
 - 胶囊、圆屏使用 Vela `shape` 查询，宽矩形使用原有宽度条件。圆屏缩小主按钮和节拍格，Tap Tempo 使用横向按钮，原生滚轮仍保留自然高度，不裁剪滚轮。Shape queries handle capsules and circles; the existing width query handles wide rectangles. Round layouts use smaller play/beat controls and a horizontal Tap Tempo button. Native wheels retain their natural height rather than being clipped.
 - Band 9 的运行时与媒体查询支持、原生滚轮实际高度、屏幕是否扣除状态区、物理触摸尺寸均待真机核实。Band 9 runtime/media-query support, native picker height, system insets and physical hit targets require hardware checks.
 - 本地工具链没有找到明确的玄戒目标配置。这不是“不支持”的证据，也不足以认定可共用 BES 包；两种玄戒机型暂不进入包体映射。No explicit XRing target configuration was found in the local toolkit. This proves neither incompatibility nor BES package reuse; both variants remain deferred.
-- 不纳入其它品牌、Android/Wear OS、老款未登记设备或名称相近的 Active/Lite。Do not infer support for other vendors, Android/Wear OS, unregistered older models or similarly named Active/Lite editions.
+- vivo 为明确的待移植目标，不纳入其它品牌、Android/Wear OS、老款未登记设备或名称相近的 Active/Lite。vivo is an explicit deferred porting target. Do not infer support for other vendors, Android/Wear OS, unregistered older models or similarly named Active/Lite editions.
 
 ## 可重复验证 / Reproducible verification
 
@@ -51,7 +59,16 @@ Keep **Browser simulation / 非真机截图** visible. Corners, fonts and the 14
 
 Hardware acceptance per model must cover installation/upgrade, startup/exit, bilingual pages/onboarding, picker bounds, Tap Tempo/6/8, vibration modes/flash, persistence, screen-on/foreground dark, stop-on-hide, sustained timing and battery/heat. Record model, region, firmware, installer and package versions without identifiers or keys.
 
+## 本轮复验 / Revalidation
+
+0.6.2 / versionCode 25 在源码中递增并重新正式构建，不修改旧 RPK。仅对 14 个可构建候选分发经过核验的同一份多布局签名测试包。3 个待平台验证文件夹只含说明，不放置未经验证的代用 RPK。旧交付目录保留，避免覆盖。
+
+Version 0.6.2 / code 25 is incremented in source and rebuilt with the original signing identity, without editing old RPKs. The 14 buildable candidates receive byte-identical verified multi-layout signed test packages; the three deferred folders contain notes only. Preserve previous deliveries.
+
 ## 资料 / Sources
+
+- [vivo GT 2 official specs](https://www.vivo.com.cn/vivo/param/vivowatchgt2), [BlueOS vibrator](https://developers-watch.vivo.com.cn/api/system/vibrator/), [BlueOS brightness](https://developers-watch.vivo.com.cn/api/system/brightness/).
+- [Public cross-vendor resource manifest](https://github.com/Dreamqiucn/way-astrobox/blob/2e0d776/manifest_v2.json): shared REDMI/XRing package and separate vivo production package; not this app's acceptance.
 
 - [AstroBox devices_v2.json](https://github.com/AstralSightStudios/AstroBox-Repo/blob/main/devices_v2.json): device IDs, variants and BES/XRing distinction. It is not app acceptance evidence.
 - [Vela 多屏规格 / screen specifications](https://iot.mi.com/vela/quickapp/zh/guide/multi-screens/) and [media queries](https://iot.mi.com/vela/quickapp/zh/guide/framework/style/media-query.html).

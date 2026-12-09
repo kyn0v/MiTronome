@@ -43,14 +43,14 @@
 
 ## 安装与限制
 
-当前源码版本为 **0.6.1**（versionCode **24**），加入多设备布局准备，保留前台节拍逻辑。此前 0.5.11 的 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) 已合并；本版本的商店更新仍需通过 CreatorConsole 提交和审核，生成正式签名测试包不代表已经上架或完成其它机型真机验收。
+当前源码版本为 **0.6.2**（versionCode **25**），加入多设备布局准备，保留前台节拍逻辑。此前 0.5.11 的 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) 已合并；本版本的商店更新仍需通过 CreatorConsole 提交和审核，生成正式签名测试包不代表已经上架或完成其它机型真机验收。
 
 本仓库的 `source` 分支保存源码，[`main`](https://github.com/kyn0v/MiTronome/tree/main) 分支由 CreatorConsole 管理安装包和商店图片。
 
 - 小米手环 9 Pro（336 × 480）已有用户验收。10 Pro 目前仅按已知的 336 × 480 尺寸进行本地布局准备，不代表已验证兼容。
 - 10 Pro 的安装、原生控件、振动和保持亮屏均未经过真机验证；仍不能标记为已支持。
 - **REDMI Watch 6（标准版，非活力版）布局适配进行中**：针对约 432 × 514 方屏压缩四个页面的纵向布局，复用现有前台节拍逻辑；目前仅完成本地预览和调试构建，未在真机验证安装、原生滚轮、振动、常亮或节拍时序。测试清单见 [Watch 6 适配](docs/redmi-watch-6.md)，跟踪见 [#4](https://github.com/kyn0v/MiTronome/issues/4)。此源码变更尚未发布，不应将本地调试包当作已签名的商店更新。
-- **多设备布局准备**：新增 192 × 490 胶囊屏和圆屏预览，覆盖 Band 9/10/11、Pro、REDMI Watch 5/6、Watch S3/S4/S5 系列的 14 个 AstroBox 候选 ID；除 9 Pro 外均未完成本项目真机验收。两款玄戒机型仍待平台验证，不计入包体支持。见[设备矩阵与验证步骤](docs/device-support.md)。
+- **多设备布局准备**：新增 192 × 490 胶囊屏和圆屏预览，覆盖 Band 9/10/11、Pro、REDMI Watch 5/6、Watch S3/S4/S5 系列的 14 个 AstroBox 候选 ID；除 9 Pro 外均未完成本项目真机验收。范围固定为指定的 17 类设备；两款玄戒和 vivo WATCH GT 2 共 3 类仍待平台验证/移植，不计入包体支持。见[设备矩阵与验证步骤](docs/device-support.md)。
 - **小米手环 11 标准版（212 × 520 胶囊屏）布局准备**：四页面新增圆弧安全留白、小字号及多行提示调整；可使用 `band11-` 本地预览案例。尚未验证真机安装、原生滚轮、振动和固件兼容性，现有已发布 RPK 不包含此未发布改动。见[适配与验收清单](docs/band-11.md)。
 - **只支持前台运行**。后台试验和只读能力检测已从当前安装包移除；调研与历史记录见 [后台可行性调研](docs/background-research.md)。
 - 长振动表示时间较长，不代表力度更强。高速或 6/8 下可能连震，已开始的振动无法立即截断。建议先低速测试。
@@ -67,7 +67,7 @@ npm test
 npm run build
 ```
 
-输出文件：`dist/org.bandmetronome.app.debug.0.6.1.rpk`。
+输出文件：`dist/org.bandmetronome.app.debug.0.6.2.rpk`。
 
 无需模拟器的本地布局预览可直接运行 `npm run preview`，打开终端打印的 `127.0.0.1` 地址。此命令只使用 Node.js 标准库，不需要安装依赖或构建 RPK。预览从实际页面模板、样式、图片和测试桩中的真实页面状态生成，提供手环 9 Pro 的 336 × 480 基准，以及 Watch 6 的约 336 × 400 **逻辑布局**（物理屏幕约 432 × 514）。控件不可交互，请通过页面外的案例链接选择状态。截图必须保留应用区外的 `Browser simulation / 非真机截图` 标记。数字滚轮为静态近似，高度假设为 144px，不是真机测量值。案例、截图检查和限制见 [本地预览说明](docs/development.md#local-browser-preview)。
 

@@ -42,14 +42,14 @@ A brief click guard prevents entry/wake taps from activating newly shown control
 
 ## Installation and limitations
 
-Current source version is **0.6.1** (versionCode **24**), adding multi-device layout preparation while retaining foreground beat logic. The earlier 0.5.11 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) was merged; publishing this version still requires CreatorConsole submission and review. A signed test package does not update the store or establish hardware acceptance for other models.
+Current source version is **0.6.2** (versionCode **25**), adding multi-device layout preparation while retaining foreground beat logic. The earlier 0.5.11 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) was merged; publishing this version still requires CreatorConsole submission and review. A signed test package does not update the store or establish hardware acceptance for other models.
 
 Develop on `source`; CreatorConsole manages packages and store images on [`main`](https://github.com/kyn0v/MiTronome/tree/main).
 
 - Xiaomi Smart Band 9 Pro at 336 × 480 has user acceptance. Band 10 Pro is a local layout-preparation target at the known 336 × 480 size, not verified compatibility.
 - Band 10 Pro installation, native controls, vibration, and screen-on behavior remain unverified on hardware; it is not listed as supported.
 - **REDMI Watch 6 (standard, not Active) layout preparation is in progress** for its approximately 432 × 514 rectangular display. The four pages use shorter vertical layouts while retaining existing foreground beat logic. Only a browser approximation and local debug build have been checked: installation, native picker, vibration, screen-on and timing require real-device acceptance. See the [Watch 6 checklist](docs/redmi-watch-6.md) and [issue #4](https://github.com/kyn0v/MiTronome/issues/4). These source changes are unpublished; a local debug build is not a signed store update.
-- **Multi-device layout preparation** adds 192 × 490 capsule and round previews, covering 14 candidate AstroBox IDs across Band 9/10/11, Pro, REDMI Watch 5/6 and Watch S3/S4/S5. Only Band 9 Pro has this app's hardware acceptance. Two XRing variants remain deferred and are not mapped to packages. See the [device matrix and verification steps](docs/device-support.md).
+- **Multi-device layout preparation** adds 192 × 490 capsule and round previews, covering 14 candidate AstroBox IDs across Band 9/10/11, Pro, REDMI Watch 5/6 and Watch S3/S4/S5. Only Band 9 Pro has this app's hardware acceptance. Scope is fixed to the requested 17 device IDs. Two XRing variants and vivo WATCH GT 2 remain deferred for platform validation/porting and are not mapped to packages. See the [device matrix and verification steps](docs/device-support.md).
 - **Xiaomi Smart Band 11 standard (212 × 520 capsule) layout preparation** adds arc-safe insets, larger small labels and multiline spacing on all four pages. Use the `band11-` local preview cases. Hardware installation, native pickers, vibration and firmware compatibility remain unverified; existing published RPKs do not include these unpublished changes. See the [adaptation and acceptance checklist](docs/band-11.md).
 - **Foreground only.** Background experiments and capability-check screens are removed from the current package. Research and historical findings remain in the [feasibility report](docs/background-research.md).
 - Long vibration means longer duration, not more force. Fast tempos or 6/8 may merge pulses; an already-started pulse cannot be cut short. Begin testing slowly.
@@ -66,7 +66,7 @@ npm test
 npm run build
 ```
 
-Output: `dist/org.bandmetronome.app.debug.0.6.1.rpk`.
+Output: `dist/org.bandmetronome.app.debug.0.6.2.rpk`.
 
 For local layout previews without an emulator, run `npm run preview` and open the printed `127.0.0.1` URL. This command uses only Node.js built-ins. It needs no dependency installation or RPK build. Frames use actual page templates, styles, images, and real page state from the test harness at 336 × 480 for Band 9 Pro and approximately 336 × 400 logical pixels for Watch 6 (approximately 432 × 514 physical pixels). Controls are inert. Select states through the case links outside the application. Keep the visible `Browser simulation / 非真机截图` caption in screenshots. The static native-picker approximation assumes a 144px height, not a hardware measurement. See [local browser preview](docs/development.md#local-browser-preview) for cases, capture checks, and limits.
 
