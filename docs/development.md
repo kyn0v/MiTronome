@@ -19,7 +19,7 @@ npm test
 npm run build
 ```
 
-Current identity: `org.bandmetronome.app`, version **0.6.0**, version code **26** (multi-device layout preparation; non-9-Pro hardware acceptance remains pending).
+Current identity: `org.bandmetronome.app`, version **0.6.0**, version code **23** (multi-device layout preparation; non-9-Pro hardware acceptance remains pending).
 Output: `dist/org.bandmetronome.app.debug.0.6.0.rpk`.
 
 This is a debug **application package, not firmware**, signed with the toolkit's
@@ -119,8 +119,8 @@ prove native control rendering or compatibility. See [Watch 6 checklist](redmi-w
 Band 10 Pro preparation uses the known 336 × 480
 screen size; the existing manifest already declares designWidth 336 and the watch
 device type. No evidenced device-specific runtime change is needed for this layout
-preparation. Version 0.6.0 / code 26 includes this in the multi-device signed test
-build without changing signing identity or AstroBox device mappings. Band 10 Pro installation, native controls, vibration,
+preparation. The owner selected source version 0.6.0 / code 23 for this round;
+this metadata change does not rebuild existing signed packages or update AstroBox device mappings. Band 10 Pro installation, native controls, vibration,
 and screen-on behavior remain unverified. Browser preview results do not replace
 the device acceptance checklist below.
 

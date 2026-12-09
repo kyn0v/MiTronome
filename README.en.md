@@ -42,7 +42,7 @@ A brief click guard prevents entry/wake taps from activating newly shown control
 
 ## Installation and limitations
 
-Current source version is **0.6.0** (versionCode **26**), adding multi-device layout preparation while retaining foreground beat logic. The earlier 0.5.11 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) was merged; publishing this version still requires CreatorConsole submission and review. A signed test package does not update the store or establish hardware acceptance for other models.
+Current source version is **0.6.0** (versionCode **23**), adding multi-device layout preparation while retaining foreground beat logic. The earlier 0.5.11 [AstroBox PR #1156](https://github.com/AstralSightStudios/AstroBox-Repo/pull/1156) was merged; publishing this version still requires CreatorConsole submission and review. A signed test package does not update the store or establish hardware acceptance for other models.
 
 Develop on `source`; CreatorConsole manages packages and store images on [`main`](https://github.com/kyn0v/MiTronome/tree/main).
 

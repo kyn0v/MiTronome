@@ -61,9 +61,9 @@ Hardware acceptance per model must cover installation/upgrade, startup/exit, bil
 
 ## 本轮复验 / Revalidation
 
-本轮保留显示版本 0.6.0 / versionCode 26，在源码中设置后重新正式构建，不修改旧 RPK；不因重复构建或纯布局适配自动递增显示版本。仅对 14 个可构建候选分发经过核验的同一份多布局签名测试包。3 个待平台验证文件夹只含说明，不放置未经验证的代用 RPK。旧交付目录保留，避免覆盖。
+按用户明确要求，本轮使用 0.6.0 / versionCode 23，从源码正式签名构建，不修改旧 RPK，也不因重复构建或纯布局适配自动递增版本。交付必须核对包内版本、原签名证书身份及哈希，核验新包后清理过时本地交付，避免混用。已发布 code 23 的设备可能无法收到同 code 更新，提交前需核对平台规则。3 个待平台验证机型不提供未经验证的代用 RPK。
 
-Keep display version 0.6.0 / code 26 for this round, set it in source, and rebuild with the original signing identity without editing old RPKs. Do not automatically increment the display version for rebuilds or layout-only adaptations. The 14 buildable candidates receive byte-identical verified multi-layout signed test packages; the three deferred folders contain notes only. Preserve previous deliveries.
+At the owner's explicit request, use 0.6.0 / code 23 for this round and build signed packages from source, never edit old RPKs. Do not automatically bump versions for rebuilds or layout-only work. Verify packaged versions, original certificate identity and hashes before delivery; remove obsolete local deliveries after verifying the new package to prevent confusion. Devices already on code 23 may not receive a same-code update; check platform rules before submission. Do not supply unverified substitute RPKs for the three deferred platforms.
 
 ## 资料 / Sources
 
