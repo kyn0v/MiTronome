@@ -22,7 +22,7 @@
   "links": [
     {
       "title": "Repo",
-      "url": "https://github.com/kyn0v/MiTronome",
+      "url": "https://github.com/kyn0v/astrobox-xiaomi-band-metronome",
       "icon": "github-logo"
     }
   ],
@@ -40,6 +40,61 @@
     "xmrw6": {
       "version": "0.6.0",
       "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw6.rpk",
+      "versionCode": 23
+    },
+    "xmrw5": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmb10": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmb10nfc": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmb11": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmb11nfc": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmb9": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmws3": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmws441": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmws4": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmws541": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
+      "versionCode": 23
+    },
+    "xmws5": {
+      "version": "0.6.0",
+      "file_name": "downloads/org.bandmetronome.app.release.0.6.0-xmrw5.rpk",
       "versionCode": 23
     }
   },
